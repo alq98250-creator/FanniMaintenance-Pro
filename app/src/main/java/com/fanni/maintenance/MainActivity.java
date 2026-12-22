@@ -11,7 +11,7 @@ import java.util.*;
 public class MainActivity extends Activity {
     Db db; LinearLayout root,body; ArrayList<Long> customerIds=new ArrayList<>();
     int blue=0xff1769aa, ink=0xff17283c, pale=0xffeef4fa;
-    @Override public void onCreate(Bundle b){super.onCreate(b);db=new Db(this);showHome();}
+    @Override public void onCreate(Bundle b){super.onCreate(b);db=new Db(this);if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},77);showHome();}
     TextView text(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(ink);t.setPadding(12,10,12,10);return t;}
     EditText field(String hint){EditText e=new EditText(this);e.setSingleLine(false);e.setHint(hint);e.setTextSize(15);e.setPadding(12,8,12,8);return e;}
     Button button(String s,Runnable r){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setOnClickListener(v->r.run());return b;}
